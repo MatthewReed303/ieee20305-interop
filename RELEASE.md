@@ -43,11 +43,18 @@ anything is built, when it has none for the tag.
 **Date:** 2026-11-30
 **Previous release:** v0.4.2
 
-The images are unchanged from v0.4.2: the same upstreams, pins and base
-images.
+The upstreams and base images are those of v0.4.2. The envoy image takes
+two newer Debian packages; the other images are unchanged.
 
 ### Changed
 
+- envoy: the Debian trixie packages are pinned at PostgreSQL 17
+  `17.12-0+deb13u1` (was `17.11-0+deb13u1`) and HAProxy
+  `3.0.11-1+deb13u5` (was `3.0.11-1+deb13u4`), in the Dockerfile and
+  versions.yaml. Debian no longer serves `postgresql-17` 17.11, so the
+  envoy image of v0.4.2 could no longer be built (`apt-get` exit 100); 17.12
+  is the version trixie and trixie-security now carry, and HAProxy
+  deb13u5 is the trixie-security update of the pinned deb13u4.
 - `own/go-ieee20305`, the adapter of OT Fabric's own stack, builds against
   go-ieee20305 v0.9.1 (was v0.8.0); go-ieee20305/tlsccm stays at v0.4.0.
   go-ieee20305 v0.9.0 is its release for otfabric/engineering policy 1.7: a
