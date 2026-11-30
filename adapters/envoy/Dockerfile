@@ -67,8 +67,8 @@ ARG ADAPTER_VERSION=dev
 ARG UPSTREAM_VERSION=v2.5.0
 ARG UPSTREAM_SHA=9d00340b5592f1fdf09dc74bd743fc251da0bfb5
 # Debian trixie packages: the TLS proxy and the database Envoy needs.
-ARG HAPROXY_VERSION=3.0.11-1+deb13u4
-ARG POSTGRESQL_VERSION=17.11-0+deb13u1
+ARG HAPROXY_VERSION=3.0.11-1+deb13u5
+ARG POSTGRESQL_VERSION=17.12-0+deb13u1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

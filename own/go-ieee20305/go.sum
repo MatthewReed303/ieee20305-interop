@@ -1,5 +1,5 @@
-github.com/otfabric/go-ieee20305 v0.8.0 h1:oLTj8Tw9q+L64vL2fcES8012RudDHIOAGlOydZMW1tI=
-github.com/otfabric/go-ieee20305 v0.8.0/go.mod h1:K1GtsiUzTS8FDvtOlf1xSBEToxEVqXbY/pvvWR6zifU=
+github.com/otfabric/go-ieee20305 v0.9.1 h1:+wEFIX0sLezFnFc13TA5kKVYsPL3TAHfg1uLT+RK5To=
+github.com/otfabric/go-ieee20305 v0.9.1/go.mod h1:K1GtsiUzTS8FDvtOlf1xSBEToxEVqXbY/pvvWR6zifU=
 github.com/otfabric/go-ieee20305/tlsccm v0.4.0 h1:FIu/H7mRXqqAvG29HKQZgpfQuwh5DWGu/En5EXLEnNs=
 github.com/otfabric/go-ieee20305/tlsccm v0.4.0/go.mod h1:0JZf65gGCapxcWnQnQd/mfGWtYEhnye0P0w2sW0/pqA=
 golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
