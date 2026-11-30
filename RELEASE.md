@@ -38,6 +38,28 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.3
+
+**Date:** 2026-11-30
+**Previous release:** v0.4.2
+
+The images are unchanged from v0.4.2: the same upstreams, pins and base
+images.
+
+### Changed
+
+- `own/go-ieee20305`, the adapter of OT Fabric's own stack, builds against
+  go-ieee20305 v0.9.1 (was v0.8.0); go-ieee20305/tlsccm stays at v0.4.0.
+  go-ieee20305 v0.9.0 is its release for otfabric/engineering policy 1.7: a
+  supplemental server `Authorizer` with decision and request reports, a
+  client notification report, and callbacks that fail no longer change what
+  the library answers; v0.9.1 adds tests only. The adapter configures none of
+  the new hooks and runs no agent event handlers, so its commands and
+  documents are unchanged. The `ieee20305-interop-otfabric` image is not part
+  of this release (`own/go-ieee20305/README.md`).
+
+---
+
 ## v0.4.2
 
 **Date:** 2026-11-16
