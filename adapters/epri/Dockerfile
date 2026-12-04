@@ -21,7 +21,7 @@ ARG UPSTREAM_VERSION=v0.2.11
 ARG UPSTREAM_SHA=505ee47d9c3ed43ce63087198d09f77338da627d
 # Debian trixie packages of the build.
 ARG GCC_VERSION=4:14.2.0-1
-ARG OPENSSL_VERSION=3.5.7-1~deb13u3
+ARG OPENSSL_VERSION=3.5.10-1~deb13u1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates patch \
@@ -58,7 +58,7 @@ FROM ${BASE_REGISTRY}/debian:trixie-slim@${DEBIAN_DIGEST} AS runtime
 ARG ADAPTER_VERSION=dev
 ARG UPSTREAM_VERSION=v0.2.11
 ARG UPSTREAM_SHA=505ee47d9c3ed43ce63087198d09f77338da627d
-ARG OPENSSL_VERSION=3.5.7-1~deb13u3
+ARG OPENSSL_VERSION=3.5.10-1~deb13u1
 ARG PYTHON3_VERSION=3.13.5-1
 
 RUN apt-get update \
