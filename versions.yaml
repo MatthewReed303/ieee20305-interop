@@ -9,7 +9,7 @@
 # ADAPTERS (scripts/check-versions.sh checks both ways); it stands for the
 # per-implementation "published" flag.
 
-interop_version: "0.4.3"
+interop_version: "0.4.4"
 contract_version: "0.3"        # docs/CONTAINER_CONTRACT.md (draft until 1.0); documents carry schemaVersion "1.0"
 fixture_schema: "1.1"          # fixtures/schema/ieee20305-fixture.schema.json
 
@@ -32,7 +32,7 @@ implementations:
       DEBIAN_DIGEST: "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2"   # debian:trixie-slim
     debian_packages:
       GCC_VERSION: "4:14.2.0-1"
-      OPENSSL_VERSION: "3.5.7-1~deb13u3"
+      OPENSSL_VERSION: "3.5.10-1~deb13u1"
       PYTHON3_VERSION: "3.13.5-1"
     patches: ["adapters/epri/patches/0001-sha256-padding.patch"]
     license: "BSD-3-Clause"

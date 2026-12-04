@@ -38,6 +38,29 @@ anything is built, when it has none for the tag.
 
 ---
 
+## v0.4.4
+
+**Date:** 2026-12-04
+**Previous release:** v0.4.3
+
+The upstreams and base images are those of v0.4.3. The epri image takes a
+newer Debian OpenSSL; the other images are unchanged.
+
+### Changed
+
+- epri: the Debian trixie packages `libssl-dev`, `openssl` (build) and
+  `libssl3t64` (runtime) are pinned at `3.5.10-1~deb13u1` (was
+  `3.5.7-1~deb13u3`), in the Dockerfile and versions.yaml. Debian no longer
+  serves 3.5.7-1~deb13u3, so the epri image of v0.4.3 could no longer be
+  built (`apt-get` exit 100, "Version '3.5.7-1~deb13u3' for 'libssl-dev' was
+  not found"); 3.5.10-1~deb13u1 is the trixie-security version (trixie
+  carries 3.5.9-1~deb13u1).
+- otfabric/engineering policy 1.9: `.otfabric/policy.yaml`, the policy
+  workflow (`otfabric-policy@v1.9.0`) and AGENTS.md (was 1.7). Every Go
+  module already declares go 1.26 or later.
+
+---
+
 ## v0.4.3
 
 **Date:** 2026-11-30
