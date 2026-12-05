@@ -40,11 +40,12 @@ anything is built, when it has none for the tag.
 
 ## v0.4.4
 
-**Date:** 2026-12-04
+**Date:** 2026-12-05
 **Previous release:** v0.4.3
 
 The upstreams and base images are those of v0.4.3. The epri image takes a
-newer Debian OpenSSL; the other images are unchanged.
+newer Debian OpenSSL; the other images are unchanged. `own/go-ieee20305`
+builds against go-ieee20305 v0.16.0.
 
 ### Changed
 
@@ -55,6 +56,19 @@ newer Debian OpenSSL; the other images are unchanged.
   built (`apt-get` exit 100, "Version '3.5.7-1~deb13u3' for 'libssl-dev' was
   not found"); 3.5.10-1~deb13u1 is the trixie-security version (trixie
   carries 3.5.9-1~deb13u1).
+- `own/go-ieee20305`, the adapter of OT Fabric's own stack, builds against
+  go-ieee20305 v0.16.0 (was v0.9.1) and go-ieee20305/tlsccm v0.6.0 (was
+  v0.4.0), and takes up the fixes of go-ieee20305 v0.10.0 to v0.16.0 and
+  tlsccm v0.5.0 to v0.6.0 (their RELEASE.md). The adapter's commands and
+  documents are unchanged. Its server refuses a device's post of mirror
+  readings of more than 4096 items with 413 (go-ieee20305 v0.16.0). Its
+  notification listener (`client.NewNotificationHandler`) now answers a
+  notification of a subscription whose previous notification is still being
+  handled with 503 and `Retry-After: 1` at once, and the server sends it
+  again (go-ieee20305 v0.15.0); a server under test that sends two
+  notifications of one subscription at the same time sees that retry. The
+  `ieee20305-interop-otfabric` image is not part of this release
+  (`own/go-ieee20305/README.md`).
 - otfabric/engineering policy 1.9: `.otfabric/policy.yaml`, the policy
   workflow (`otfabric-policy@v1.9.0`) and AGENTS.md (was 1.7). Every Go
   module already declares go 1.26 or later.
