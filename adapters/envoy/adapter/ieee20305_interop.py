@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import secrets
+import shutil
 import signal
 import socket
 import subprocess
@@ -725,6 +726,9 @@ def run_server(args: list[str]) -> int:
     check_fixture(fixture)
     devices = load_devices(tls_dir / "devices")
 
+    # A server starts from its fixture alone: what an earlier start in the same container left (its database, whose
+    # initdb would refuse the directory) is removed first.
+    shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True, exist_ok=True)
     pem = WORK / "server.pem"
     pem.write_bytes((tls_dir / "server.crt").read_bytes() + b"\n" + (tls_dir / "server.key").read_bytes())
