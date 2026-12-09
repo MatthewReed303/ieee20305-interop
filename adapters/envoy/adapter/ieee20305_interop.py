@@ -727,8 +727,10 @@ def run_server(args: list[str]) -> int:
     devices = load_devices(tls_dir / "devices")
 
     # A server starts from its fixture alone: what an earlier start in the same container left (its database, whose
-    # initdb would refuse the directory) is removed first.
+    # initdb would refuse the directory) is removed first, and so is a readiness file a killed start could not remove,
+    # which would report this start ready before it is.
     shutil.rmtree(WORK, ignore_errors=True)
+    ready_file.unlink(missing_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     pem = WORK / "server.pem"
     pem.write_bytes((tls_dir / "server.crt").read_bytes() + b"\n" + (tls_dir / "server.key").read_bytes())
